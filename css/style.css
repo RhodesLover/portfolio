@@ -291,30 +291,36 @@ ul { list-style: none; }
   background: none;
   border: none;
   cursor: pointer;
-  width: 28px;
-  height: 20px;
+  /* visual 28×20 inside ≥44×44 hit target (HIG) */
+  width: 44px;
+  height: 44px;
   position: relative;
+  flex: 0 0 auto;
+  padding: 0;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nav__toggle span {
   display: block;
-  width: 100%;
+  width: 22px;
   height: 2px;
   background: #fff;
   position: absolute;
-  left: 0;
+  left: 50%;
+  margin-left: -11px;
   transition: 0.3s;
 }
-.nav__toggle span:nth-child(1) { top: 0; }
-.nav__toggle span:nth-child(2) { top: 9px; }
+.nav__toggle span:nth-child(1) { top: 15px; }
+.nav__toggle span:nth-child(2) { top: 27px; }
 
 .nav__toggle.active span:nth-child(1) {
   transform: rotate(45deg);
-  top: 9px;
+  top: 21px;
 }
 .nav__toggle.active span:nth-child(2) {
   transform: rotate(-45deg);
-  top: 9px;
+  top: 21px;
 }
 
 /* ---------- HERO ---------- */
@@ -2893,24 +2899,37 @@ body.pg-viewer-open #trailCanvas { display: none; }
   .about__decor { display: none; }
 
   .modal__container { width: 95%; max-height: 90vh; }
-  .modal__close { top: -40px; right: 0; }
+  .modal__close { top: -40px; right: 0; width: 44px; height: 44px; }
   .modal__project { grid-template-columns: 1fr; }
-  .modal__project-left { max-height: 40vh; }
+  .modal__project-left { max-height: 52vh; }
   .modal__project-left .zoom-stage {
     height: auto;
-    max-height: calc(40vh - 52px);
+    max-height: calc(52vh - 52px);
     width: fit-content;
     max-width: 100%;
   }
   .modal__project-img,
-  .modal__project-video { max-height: calc(40vh - 52px); }
+  .modal__project-video { max-height: calc(52vh - 52px); }
   .modal__project-right { padding: var(--space-3) var(--space-3); }
   .modal__lightbox { gap: 1rem; }
   .modal__lightbox-title { font-size: 0.75rem; }
-  .modal__nav { width: 42px; height: 42px; font-size: 1.1rem; }
+  .modal__nav { width: 44px; height: 44px; font-size: 1.1rem; }
   .modal__nav--prev { left: 0.25rem; }
   .modal__nav--next { right: 0.25rem; }
-  .modal__related-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .modal__related-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    overflow-x: auto;
+    grid-template-columns: none;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal__related-grid > * {
+    flex: 0 0 min(42vw, 160px);
+    width: min(42vw, 160px);
+  }
 
   .pg-hero { min-height: 48vh; padding: 6.5rem 1.25rem 2.5rem; }
     .pg-main { padding-top: var(--space-6); }
@@ -2935,6 +2954,28 @@ body.pg-viewer-open #trailCanvas { display: none; }
   .contact__socials { flex-wrap: wrap; gap: 1.5rem; }
   .social-link { font-size: 0.65rem; }
   .social-icon { width: 16px; height: 16px; }
+
+  .pg-filter__btn {
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.72rem;
+  }
+  .viewer-gallery-nav__btn {
+    width: 44px;
+    height: 44px;
+  }
+  .lang-switch__btn {
+    min-height: 36px;
+    padding: 0.4rem 0.7rem;
+  }
+  /* cards a bit denser so the home scroll is less exhausting */
+  .project-card__media {
+    aspect-ratio: 4 / 5;
+  }
+  .grid--posters .project-card__media,
+  .grid--ilustraciones .project-card__media {
+    aspect-ratio: 3 / 4;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2948,20 +2989,23 @@ body.pg-viewer-open #trailCanvas { display: none; }
   .modal { padding: 0.75rem; }
   .modal__container { width: 100%; gap: 1rem; }
   .modal__project { min-height: 0; }
-  .modal__project-left { max-height: 34vh; }
+  .modal__project-left { max-height: 48vh; }
   .modal__project-left .zoom-stage {
     height: auto;
-    max-height: calc(34vh - 52px);
+    max-height: calc(48vh - 52px);
     width: fit-content;
     max-width: 100%;
   }
   .modal__project-img,
-  .modal__project-video { max-height: calc(34vh - 52px); }
+  .modal__project-video { max-height: calc(48vh - 52px); }
   .modal__project-right { padding: 1rem; }
   .modal__project-title { font-size: 1.25rem; }
-  .modal__related-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .modal__related-grid > * {
+    flex: 0 0 min(46vw, 150px);
+    width: min(46vw, 150px);
+  }
   .modal__related-title { font-size: 0.6rem; margin-bottom: 0.75rem; }
-  .modal__nav { width: 36px; height: 36px; font-size: 0.95rem; }
+  .modal__nav { width: 44px; height: 44px; font-size: 0.95rem; }
 }
 
 /* Touch devices: ocultar cursor personalizado y estela */
@@ -3936,7 +3980,24 @@ body.carta-revista-open #trailCanvas {
   white-space: nowrap;
 }
 
-/* zoom buttons removed; wheel/pinch/keyboard still active via createMediaZoom */
+/* Zoom chrome lives in top-tools (never over the page art) */
+.brand-manual__zoom-controls.zoom-controls {
+  position: static;
+  flex-direction: row;
+  gap: 0.28rem;
+  padding: 0.22rem 0.28rem;
+  flex: 0 0 auto;
+  box-shadow: none;
+}
+.brand-manual__zoom-controls .zoom-btn,
+.brand-manual__zoom-controls .zoom-btn--reset {
+  width: 40px;
+  height: 40px;
+}
+.brand-manual__zoom-controls .zoom-level {
+  min-width: 2.4rem;
+  font-size: 0.58rem;
+}
 
 .brand-manual__workspace {
   position: relative;
@@ -4134,55 +4195,116 @@ body.brand-manual-open #trailCanvas {
   display: none;
 }
 
+/* Compact / phone: 1-up reading (JS toggles .is-single-mode) + larger hits */
 @media (max-width: 900px) {
   .brand-manual {
-    padding: 0.55rem 0.7rem 0.55rem;
+    padding: 0.45rem 0.55rem 0.5rem;
+  }
+  .brand-manual__shell {
+    gap: 0.4rem;
+  }
+  .brand-manual__top {
+    min-height: 48px;
+    gap: 0.45rem;
   }
   .brand-manual__workspace {
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 0.25rem;
   }
   .brand-manual__nav {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.35rem;
   }
+  .brand-manual__close {
+    width: 44px;
+    height: 44px;
+  }
+  /* Keep counter — compact copy comes from JS (n / N) */
   .brand-manual__counter {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+  .brand-manual__zoom-controls .zoom-btn,
+  .brand-manual__zoom-controls .zoom-btn--reset {
+    width: 44px;
+    height: 44px;
+  }
+  .brand-manual__kicker { display: none; }
+  .brand-manual__hint {
     display: none;
+  }
+  .brand-manual__thumb {
+    width: 72px;
+    height: 48px;
+  }
+  /* 1-up default on compact (JS also forces single img) */
+  .brand-manual.is-single-mode .brand-manual__spread,
+  .brand-manual.is-single-mode .brand-manual__spread.is-single {
+    grid-template-columns: 1fr;
+  }
+  .brand-manual.is-single-mode .brand-manual__page--left {
+    border-right: none;
+  }
+  .brand-manual.is-zoomed .brand-manual__bottom {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .brand-manual.is-zoomed .brand-manual__nav {
+    opacity: 0.35;
   }
 }
 @media (max-width: 640px) {
   .brand-manual {
-    padding: 0.45rem 0.55rem 0.5rem;
+    padding: 0.35rem 0.4rem 0.4rem;
   }
-  /* Keep nav in own columns — never overlay the spread */
   .brand-manual__workspace {
-    grid-template-columns: 36px minmax(0, 1fr) 36px;
-    gap: 0.2rem;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 0.15rem;
   }
   .brand-manual__nav {
     position: static;
     top: auto;
     transform: none;
-    width: 34px;
-    height: 34px;
-    font-size: 1.25rem;
     z-index: auto;
   }
   .brand-manual__nav:hover:not(:disabled) {
     transform: scale(1.04);
   }
-  .brand-manual__close {
-    width: 36px;
-    height: 36px;
+  .brand-manual__title {
+    font-size: 0.9rem;
   }
-  .brand-manual__kicker { display: none; }
-  .brand-manual__hint { display: none; }
+  .brand-manual__top-tools {
+    gap: 0.35rem;
+  }
+  .brand-manual__zoom-controls.zoom-controls {
+    padding: 0.15rem 0.2rem;
+    gap: 0.15rem;
+  }
+  .brand-manual__zoom-controls .zoom-level {
+    display: none; /* save width; % still updates for a11y via buttons */
+  }
   .brand-manual__thumb {
     width: 64px;
-    height: 40px;
+    height: 44px;
   }
-  .brand-manual__spread {
-    grid-template-columns: 1fr 1fr;
+}
+/* Short landscape phones: yield height to the page */
+@media (max-height: 480px) and (orientation: landscape) {
+  .brand-manual__bottom {
+    gap: 0.15rem;
   }
+  .brand-manual__rail {
+    max-height: 40px;
+  }
+  .brand-manual__thumb {
+    width: 56px;
+    height: 34px;
+  }
+  .brand-manual__hint { display: none; }
+  .brand-manual__kicker { display: none; }
+  .brand-manual__progress-track { height: 1px; }
 }
 
 
