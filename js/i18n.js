@@ -182,6 +182,8 @@
       'Poster inspired by the song Fantasma by Gustavo Cerati.',
     'Red Twilight||Poster · 2026':
       'Advertisement flyer for the cocktail "Red Twilight" (my own recipe), for a bar in Puerto Madero, Buenos Aires.',
+    'Feria de Vinilos||Poster · 2026':
+      'Poster design for the vinyl record fair at El Mercado de las Pulgas and Bar Dorrego. Inspired by the graphics of the legendary Woodstock 1969 festival and the classic CBS labels, it blends vintage aesthetics, music, and porteño fileteado, integrating elements of the market\'s visual identity.',
     'Jordan Poster||Poster · 2025':
       'Poster of basketball\'s G.O.A.T.',
     'Tinnitus||Poster · 2025':
