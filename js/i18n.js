@@ -182,6 +182,10 @@
       'Poster inspired by the song Fantasma by Gustavo Cerati.',
     'Red Twilight||Poster · 2026':
       'Advertisement flyer for the cocktail "Red Twilight" (my own recipe), for a bar in Puerto Madero, Buenos Aires.',
+    'Presentación de Proyecto Creativo 2026||Poster · 2026':
+      'Institutional invitation design for the 3rd Pedagogical Update Conference, organized by the Municipality of Tandil. The piece was made to communicate clearly and attractively a proposal for exchange between educational institutions, valuing training, reflection and the collective building of knowledge. The design balances the institutional character of the event with a contemporary visual identity, prioritising the information and keeping it legible in digital formats.',
+    'Como un Buey||Poster · 2026':
+      'Poster for «Como un buey», the second track on Las Pelotas’ last album, Basta (2007). Written and performed by the great Alejandro Javier, el Bocha Sokol.',
     'Feria de Vinilos||Poster · 2026':
       'Poster design for the vinyl record fair at El Mercado de las Pulgas and Bar Dorrego. Inspired by the graphics of the legendary Woodstock 1969 festival and the classic CBS labels, it blends vintage aesthetics, music, and porteño fileteado, integrating elements of the market\'s visual identity.',
     'Jordan Poster||Poster · 2025':
